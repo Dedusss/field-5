@@ -5,6 +5,12 @@
 
 > «Что случается с сайтом, когда перестаёшь считать его страницей?»
 
+> **Агентам (и будущему мне):** точка входа — [`AGENTS.md`](AGENTS.md). Там контекст, протокол
+> работы с автором, карта знаний и правила переноса. Крафтовая база: [`docs/PLAYBOOK.md`](docs/PLAYBOOK.md)
+> (как делать сайты, которые выигрывают), [`docs/RECIPES.md`](docs/RECIPES.md) (код-рецепты),
+> [`docs/PITFALLS.md`](docs/PITFALLS.md) (грабли с фиксами). Знание должно жить в файлах, а не
+> в памяти сессии.
+
 Меня зовут Савелий Гарбес. Мне было интересно проверить, какими ещё бывают веб-сайты, если
 отказаться от привычной метафоры «страницы с контентом». Я разобрал современный иммерсивный
 веб (канон Awwwards за десять лет, статус свежих API браузеров), выбрал пять направлений,
@@ -113,7 +119,8 @@ src/
     lab/ report/
 prisma/schema.prisma      # Organism / Mutation / Visit
 research/                 # разведка: references, tech-notes, summary, план
-docs/                     # ARCHITECTURE, LAB, QA-FINDINGS
+docs/                     # PLAYBOOK, RECIPES, PITFALLS, ARCHITECTURE, LAB, QA-FINDINGS
+AGENTS.md                 # точка входа для агента: контекст + карта знаний
 ```
 
 ## Технологии
@@ -129,6 +136,9 @@ WebGL2/GLSL · Web Audio API · Canvas 2D · Prisma 6 + SQLite · framer-motion.
 - Звук «СИНТЕЗА» проверен структурно (граф без ошибок, анализатор питает визуализацию);
   headless-браузер не воспроизводит аудио — послушайте сами.
 - WebGPU сознательно не использован: не Baseline (Firefox/Safari — за флагами), см. `research/tech-notes.md`.
+- Prisma + SQLite на serverless (Vercel) не персистентен: файловая система ephemeral. Локально
+  организм живёт в `db/custom.db` вечно, на serverless — до рестарта инстанса. Для продакшена
+  нужен внешний store (Turso/Neon). См. `docs/PITFALLS.md` → P9.
 
 ## Лицензия
 
